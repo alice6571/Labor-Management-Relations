@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}新增案件 - 勞資爭議記錄系統{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="mb-1"><i class="bi bi-plus-circle me-2"></i>新增爭議案件</h2>
+    <p class="mb-0 opacity-75">填寫完整資料後送出，系統將自動產生案件編號</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <form method="post">
+            <div class="row g-3">
+                <!-- 案件流水號 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">案件流水號 <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text text-muted small">LMD-{{ today|replace('-','') }}-</span>
+                        <input type="number" name="case_number_suffix" class="form-control"
+                               placeholder="001" min="1" max="999" required>
+                    </div>
+                    <div class="form-text">系統將自動加上日期前綴</div>
+                </div>
+
+                <!-- 申請日期 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">申請日期 <span class="text-danger">*</span></label>
+                    <input type="date" name="filing_date" class="form-control" value="{{ today }}" required>
+                </div>
+
+                <!-- 狀態 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">案件狀態 <span class="text-danger">*</span></label>
+                    <select name="status" class="form-select" required>
+                        {% for s in status_options %}
+                        <option value="{{ s }}" {% if s == '受理中' %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 公司名稱 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">公司／資方名稱 <span class="text-danger">*</span></label>
+                    <input type="text" name="company_name" class="form-control"
+                           placeholder="請輸入公司全名" required>
+                </div>
+
+                <!-- 當事人 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">勞工當事人 <span class="text-danger">*</span></label>
+                    <input type="text" name="worker_name" class="form-control"
+                           placeholder="請輸入姓名" required>
+                </div>
+
+                <!-- 爭議類型 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">爭議類型 <span class="text-danger">*</span></label>
+                    <select name="dispute_type" class="form-select" required>
+                        <option value="" disabled selected>請選擇爭議類型</option>
+                        {% for t in dispute_types %}
+                        <option value="{{ t }}">{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 承辦人 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">承辦人員 <span class="text-danger">*</span></label>
+                    <input type="text" name="handler" class="form-control"
+                           placeholder="請輸入承辦人姓名" required>
+                </div>
+
+                <!-- 爭議說明 -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">爭議說明 <span class="text-danger">*</span></label>
+                    <textarea name="description" class="form-control" rows="4"
+                              placeholder="請詳細描述爭議情況、涉及金額、訴求等..." required></textarea>
+                </div>
+
+                <!-- 處理結果 -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">處理結果 / 備註</label>
+                    <textarea name="resolution" class="form-control" rows="3"
+                              placeholder="（選填）調解結果、協議內容或其他備註..."></textarea>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex gap-2 justify-content-end">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-x-circle me-1"></i>取消
+                </a>
+                <button type="submit" class="btn btn-primary px-5">
+                    <i class="bi bi-check-circle me-1"></i>送出案件
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

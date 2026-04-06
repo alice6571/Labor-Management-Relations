@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}編輯案件 {{ dispute.case_number }} - 勞資爭議記錄系統{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="mb-1"><i class="bi bi-pencil-square me-2"></i>編輯爭議案件</h2>
+    <p class="mb-0 opacity-75">案件編號：{{ dispute.case_number }}</p>
+</div>
+
+<div class="card">
+    <div class="card-body p-4">
+        <form method="post">
+            <div class="row g-3">
+                <!-- 申請日期 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">申請日期 <span class="text-danger">*</span></label>
+                    <input type="date" name="filing_date" class="form-control"
+                           value="{{ dispute.filing_date }}" required>
+                </div>
+
+                <!-- 狀態 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">案件狀態 <span class="text-danger">*</span></label>
+                    <select name="status" class="form-select" required>
+                        {% for s in status_options %}
+                        <option value="{{ s }}" {% if s == dispute.status %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 承辦人 -->
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">承辦人員 <span class="text-danger">*</span></label>
+                    <input type="text" name="handler" class="form-control"
+                           value="{{ dispute.handler }}" required>
+                </div>
+
+                <!-- 公司名稱 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">公司／資方名稱 <span class="text-danger">*</span></label>
+                    <input type="text" name="company_name" class="form-control"
+                           value="{{ dispute.company_name }}" required>
+                </div>
+
+                <!-- 當事人 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">勞工當事人 <span class="text-danger">*</span></label>
+                    <input type="text" name="worker_name" class="form-control"
+                           value="{{ dispute.worker_name }}" required>
+                </div>
+
+                <!-- 爭議類型 -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">爭議類型 <span class="text-danger">*</span></label>
+                    <select name="dispute_type" class="form-select" required>
+                        {% for t in dispute_types %}
+                        <option value="{{ t }}" {% if t == dispute.dispute_type %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 爭議說明 -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">爭議說明 <span class="text-danger">*</span></label>
+                    <textarea name="description" class="form-control" rows="4" required>{{ dispute.description }}</textarea>
+                </div>
+
+                <!-- 處理結果 -->
+                <div class="col-12">
+                    <label class="form-label fw-semibold">處理結果 / 備註</label>
+                    <textarea name="resolution" class="form-control" rows="3">{{ dispute.resolution or '' }}</textarea>
+                </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex gap-2 justify-content-end">
+                <a href="{{ url_for('view', dispute_id=dispute.id) }}" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-x-circle me-1"></i>取消
+                </a>
+                <button type="submit" class="btn btn-primary px-5">
+                    <i class="bi bi-check-circle me-1"></i>儲存變更
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
